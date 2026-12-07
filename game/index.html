@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bell Beneath the Tide — a point-and-click adventure</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔔</text></svg>">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <div id="topbar">
+    <div id="title-chip">🔔 THE BELL BENEATH THE TIDE</div>
+    <div id="objective">Objective: Talk to Bram on the dock</div>
+    <div id="storm">🌩 Storm in 12:00</div>
+    <button id="btn-journal" title="Journal (J)">📓 Journal</button>
+    <button id="btn-hint" title="Hint (H)">💡 Hint</button>
+    <button id="btn-hotspots" title="Show hotspots (Tab)">👁 Hotspots</button>
+    <button id="btn-sound" title="Sound (M)">🔊</button>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <div id="dialogue" class="hidden">
+    <div id="dlg-portrait">M</div>
+    <div id="dlg-main">
+      <div id="dlg-name">Mara</div>
+      <div id="dlg-text"></div>
+      <div id="dlg-choices"></div>
+    </div>
+    <div id="dlg-next">click / Space ▸</div>
+  </div>
+
+  <div id="journal" class="hidden">
+    <h2>📓 Mara's Journal</h2>
+    <div id="journal-body"></div>
+    <button id="btn-journal-close">Close (J)</button>
+  </div>
+
+  <div id="ending" class="hidden">
+    <div id="ending-card">
+      <div id="ending-emoji">🔔</div>
+      <h1 id="ending-title">The Light Returns</h1>
+      <p id="ending-text"></p>
+      <p id="ending-stats"></p>
+      <button id="btn-again">↻ Play again</button>
+    </div>
+  </div>
+
+  <div id="bottombar">
+    <div id="verbs">
+      <button data-verb="use" class="verb active" title="Use / take / open">✋ Use</button>
+      <button data-verb="look" class="verb" title="Look at">👀 Look</button>
+      <button data-verb="talk" class="verb" title="Talk to">💬 Talk</button>
+      <button data-verb="walk" class="verb" title="Walk to">👣 Walk</button>
+    </div>
+    <div id="inventory-wrap">
+      <div id="inventory-label">INVENTORY <span id="selected-label"></span></div>
+      <div id="inventory"></div>
+    </div>
+    <div id="scene-name">Harbour Dock — dawn</div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
